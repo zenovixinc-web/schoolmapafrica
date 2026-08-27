@@ -84,7 +84,7 @@ Deno.serve(async (request) => {
     const password = text(form, "password", true);
     const logo = form.get("logo");
     const photos = form.getAll("photos").filter((item): item is File => item instanceof File);
-    if (photos.length > 10) return response({ error: "Please upload no more than 10 photos." }, 400);
+    if (photos.length > 20) return response({ error: "Please upload no more than 20 school photos." }, 400);
     const uploadFiles = [logo instanceof File ? logo : null, ...photos].filter(Boolean) as File[];
     if (uploadFiles.reduce((total, file) => total + file.size, 0) > maxTotalFileSize) {
       throw new Error("Your uploads are too large. Please keep all files together under 20 MB.");
