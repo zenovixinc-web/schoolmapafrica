@@ -30,6 +30,7 @@ create table if not exists public.school_submissions (
   status text not null default 'new' check (status in ('new', 'reviewing', 'contacted', 'closed')),
   payment_status text not null default 'unpaid' check (payment_status in ('unpaid', 'pending', 'paid', 'failed')),
   payment_reference text,
+  notification_sent_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -47,12 +48,6 @@ create policy "schools can view their own submission"
   on public.school_submissions
   for select to authenticated
   using (auth.uid() = auth_user_id);
-
-create policy "schools can update their own submission"
-  on public.school_submissions
-  for update to authenticated
-  using (auth.uid() = auth_user_id)
-  with check (auth.uid() = auth_user_id);
 
 insert into storage.buckets (id, name, public)
 values ('school-submissions', 'school-submissions', false)

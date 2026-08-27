@@ -7,9 +7,6 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const bucket = "school-submissions";
-const maxFileSize = 20 * 1024 * 1024;
-const maxTotalFileSize = 50 * 1024 * 1024;
 const allowedPackages = new Set(["Starter", "Standard", "Premium"]);
 
 function response(body: Record<string, unknown>, status = 200) {
@@ -32,31 +29,6 @@ function escapeHtml(value: unknown) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
-}
-
-async function saveFile(
-  admin: ReturnType<typeof createClient>,
-  file: File,
-  submissionId: string,
-  label: string,
-) {
-  if (file.size === 0) return null;
-  if (file.size > maxFileSize) throw new Error(`${label} is larger than 20 MB`);
-
-  const extension = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
-  const path = `${submissionId}/${label}-${crypto.randomUUID()}.${extension}`;
-  const { error } = await admin.storage.from(bucket).upload(path, await file.arrayBuffer(), {
-    contentType: file.type || "application/octet-stream",
-    upsert: false,
-  });
-  if (error) throw error;
-  return path;
-}
-
-async function signedFileUrl(admin: ReturnType<typeof createClient>, path: string | null) {
-  if (!path) return null;
-  const { data } = await admin.storage.from(bucket).createSignedUrl(path, 60 * 60 * 24 * 7);
-  return data?.signedUrl ?? null;
 }
 
 Deno.serve(async (request) => {
@@ -82,13 +54,9 @@ Deno.serve(async (request) => {
     const adminName = text(form, "adminName", true);
     const email = text(form, "email", true);
     const password = text(form, "password", true);
-    const logo = form.get("logo");
     const photos = form.getAll("photos").filter((item): item is File => item instanceof File);
-    if (photos.length > 10) return response({ error: "Please upload no more than 10 school photos." }, 400);
-    const uploadFiles = [logo instanceof File ? logo : null, ...photos].filter(Boolean) as File[];
-    if (uploadFiles.reduce((total, file) => total + file.size, 0) > maxTotalFileSize) {
-      throw new Error("Your uploads are too large. Please keep all files together under 50 MB.");
-    }
+    if (photos.length > 100) return response({ error: "Please upload no more than 100 school photos." }, 400);
+    const deferEmail = form.get("deferEmail") === "on";
     if ((password?.length ?? 0) < 6) throw new Error("Password must be at least 6 characters");
     const { data: authData, error: authError } = await admin.auth.admin.createUser({
       email: email!,
@@ -103,14 +71,6 @@ Deno.serve(async (request) => {
       throw authError || new Error("Could not create your school account.");
     }
     const submissionId = crypto.randomUUID();
-    const logoPath = logo instanceof File
-      ? await saveFile(admin, logo, submissionId, "logo")
-      : null;
-    const photoPaths = [];
-    for (const [index, photo] of photos.entries()) {
-      const path = await saveFile(admin, photo, submissionId, `photo-${index + 1}`);
-      if (path) photoPaths.push(path);
-    }
 
     const submission = {
       id: submissionId,
@@ -135,8 +95,8 @@ Deno.serve(async (request) => {
       programmes: text(form, "programmes"),
       admissions: text(form, "admissions"),
       social_links: text(form, "socialLinks"),
-      logo_path: logoPath,
-      photo_paths: photoPaths,
+      logo_path: null,
+      photo_paths: [],
       submission_source: {
         origin: request.headers.get("origin"),
         user_agent: request.headers.get("user-agent"),
@@ -146,15 +106,11 @@ Deno.serve(async (request) => {
     const { error: insertError } = await admin.from("school_submissions").insert(submission);
     if (insertError) throw insertError;
 
-    const fileUrls = [
-      await signedFileUrl(admin, logoPath),
-      ...await Promise.all(photoPaths.map((path) => signedFileUrl(admin, path))),
-    ].filter(Boolean);
     const notificationEmail = Deno.env.get("NOTIFICATION_EMAIL") || "penuelhimself@gmail.com";
     const resendKey = Deno.env.get("RESEND_API_KEY");
     let emailSent = false;
 
-    if (resendKey) {
+    if (resendKey && !deferEmail) {
       const emailHtml = `
         <h2>New SchoolMap Africa enquiry</h2>
         <p><strong>Package:</strong> ${escapeHtml(packageName)}${submission.video_addon ? " + school video footage (GHS 800)" : ""}</p>
@@ -170,7 +126,6 @@ Deno.serve(async (request) => {
         <strong>Students:</strong> ${escapeHtml(submission.students)}</p>
         <h3>Details</h3>
         <p>${escapeHtml(submission.about) || "No description provided."}</p>
-        ${fileUrls.length ? `<p><strong>Uploaded files:</strong><br>${fileUrls.map((url) => `<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>`).join("<br>")}</p>` : ""}
       `;
       const emailResponse = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -187,7 +142,7 @@ Deno.serve(async (request) => {
       if (!emailSent) console.error("Resend rejected notification", await emailResponse.text());
     }
 
-    return response({ ok: true, emailSent });
+    return response({ ok: true, emailSent, submissionId });
   } catch (error) {
     console.error("School submission failed", error);
     return response({ error: "We could not send your enquiry. Please try again." }, 400);
