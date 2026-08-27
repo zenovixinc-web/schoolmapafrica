@@ -51,21 +51,21 @@ function renderStep() {
 }
 
 function validateUploads() {
-  const maxSingleFileSize = 8 * 1024 * 1024;
-  const maxTotalFileSize = 20 * 1024 * 1024;
+  const maxSingleFileSize = 20 * 1024 * 1024;
+  const maxTotalFileSize = 50 * 1024 * 1024;
   const photoFiles = [...form.elements.photos.files];
-  if (photoFiles.length > 20) {
-    throw new Error("Please select no more than 20 school photos.");
+  if (photoFiles.length > 10) {
+    throw new Error("Please select no more than 10 school photos.");
   }
   const files = [...form.querySelectorAll('input[type="file"]')].flatMap((field) => [...field.files]);
   const oversized = files.find((file) => file.size > maxSingleFileSize);
   const totalSize = files.reduce((total, file) => total + file.size, 0);
 
   if (oversized) {
-    throw new Error(`${oversized.name} is too large. Each file must be 8 MB or smaller.`);
+    throw new Error(`${oversized.name} is too large. Each file must be 20 MB or smaller.`);
   }
   if (totalSize > maxTotalFileSize) {
-    throw new Error("Your uploads are too large. Please keep all files together under 20 MB.");
+    throw new Error("Your uploads are too large. Please keep all files together under 50 MB.");
   }
 }
 

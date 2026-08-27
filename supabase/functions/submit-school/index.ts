@@ -8,8 +8,8 @@ const corsHeaders = {
 };
 
 const bucket = "school-submissions";
-const maxFileSize = 8 * 1024 * 1024;
-const maxTotalFileSize = 20 * 1024 * 1024;
+const maxFileSize = 20 * 1024 * 1024;
+const maxTotalFileSize = 50 * 1024 * 1024;
 const allowedPackages = new Set(["Starter", "Standard", "Premium"]);
 
 function response(body: Record<string, unknown>, status = 200) {
@@ -41,7 +41,7 @@ async function saveFile(
   label: string,
 ) {
   if (file.size === 0) return null;
-  if (file.size > maxFileSize) throw new Error(`${label} is larger than 8 MB`);
+  if (file.size > maxFileSize) throw new Error(`${label} is larger than 20 MB`);
 
   const extension = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
   const path = `${submissionId}/${label}-${crypto.randomUUID()}.${extension}`;
@@ -84,10 +84,10 @@ Deno.serve(async (request) => {
     const password = text(form, "password", true);
     const logo = form.get("logo");
     const photos = form.getAll("photos").filter((item): item is File => item instanceof File);
-    if (photos.length > 20) return response({ error: "Please upload no more than 20 school photos." }, 400);
+    if (photos.length > 10) return response({ error: "Please upload no more than 10 school photos." }, 400);
     const uploadFiles = [logo instanceof File ? logo : null, ...photos].filter(Boolean) as File[];
     if (uploadFiles.reduce((total, file) => total + file.size, 0) > maxTotalFileSize) {
-      throw new Error("Your uploads are too large. Please keep all files together under 20 MB.");
+      throw new Error("Your uploads are too large. Please keep all files together under 50 MB.");
     }
     if ((password?.length ?? 0) < 6) throw new Error("Password must be at least 6 characters");
     const { data: authData, error: authError } = await admin.auth.admin.createUser({
