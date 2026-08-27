@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Your SchoolMap Africa project dashboard." />
+    <title>Dashboard — SchoolMap Africa</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="account.css" />
+  </head>
+  <body class="account-page">
+    <header class="account-header">
+      <a class="brand" href="index.html" aria-label="SchoolMap Africa home">
+        <img src="Schoolmap%20africa.png" alt="SchoolMap Africa" />
+      </a>
+      <button class="dashboard-logout" id="logout-button" type="button">Log out</button>
+    </header>
+    <main class="dashboard-shell">
+      <p class="dashboard-loading" id="dashboard-loading">Loading your dashboard…</p>
+      <section id="dashboard-content" hidden>
+        <div class="dashboard-hero">
+          <div>
+            <p class="eyebrow">Your SchoolMap dashboard</p>
+            <h1>Welcome,<br /><em id="admin-name">school admin.</em></h1>
+            <div class="dashboard-status"><span class="status-dot"></span><span class="status-text" id="project-status">Project received</span></div>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <article class="dashboard-panel dark">
+            <h2>Your package</h2>
+            <strong id="package-name">—</strong>
+            <p id="package-note">Your selected website package.</p>
+          </article>
+          <article class="dashboard-panel">
+            <h2>Payment</h2>
+            <strong id="payment-status">Not due yet</strong>
+            <p>Payment instructions or checkout will appear here after your scope is confirmed.</p>
+          </article>
+          <article class="dashboard-panel">
+            <h2>School details</h2>
+            <div class="dashboard-detail">
+              <div><span>School</span><b id="school-name">—</b></div>
+              <div><span>Location</span><b id="school-location">—</b></div>
+              <div><span>School type</span><b id="school-type">—</b></div>
+              <div><span>Students</span><b id="student-count">—</b></div>
+            </div>
+          </article>
+          <article class="dashboard-panel wide">
+            <h2>Project overview</h2>
+            <p id="project-overview">We have received your school information and will contact you with the next steps.</p>
+            <div class="dashboard-detail">
+              <div><span>Submitted</span><b id="submitted-date">—</b></div>
+              <div><span>Materials</span><b id="materials-count">—</b></div>
+              <div><span>Video footage</span><b id="video-status">Not selected</b></div>
+              <div><span>Contact email</span><b id="contact-email">—</b></div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <p class="dashboard-empty" id="dashboard-empty" hidden>No school project was found for this account yet.</p>
+      <p class="account-message error" id="dashboard-error" hidden role="alert"></p>
+    </main>
+    <script src="schoolmap-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-client.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

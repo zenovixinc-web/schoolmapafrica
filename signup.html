@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Start your SchoolMap Africa school website." />
+    <title>Get started — SchoolMap Africa</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="wizard.css" />
+  </head>
+  <body class="wizard-page">
+    <header class="wizard-header">
+      <a class="brand" href="index.html" aria-label="SchoolMap Africa home">
+        <img src="Schoolmap%20africa.png" alt="SchoolMap Africa" />
+      </a>
+      <span class="wizard-label">School website setup</span>
+      <a class="wizard-exit" href="login.html">Already have an account? Log in</a>
+    </header>
+
+    <main class="wizard-shell">
+      <div class="wizard-progress">
+        <span id="step-label">Step 1 of 7</span>
+        <div class="progress-track"><div id="progress-bar"></div></div>
+      </div>
+
+      <form id="signup-form" novalidate>
+        <input class="website-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <section class="wizard-step active" data-step="1">
+          <p class="eyebrow">Let’s begin</p>
+          <h1>Who will manage<br /><em>your school site?</em></h1>
+          <p class="wizard-intro">Create an account for the school admin or person we should work with.</p>
+          <div class="field-grid">
+            <label><span>Full name</span><input name="adminName" required placeholder="Your full name" /></label>
+            <label><span>Email address</span><input name="email" required type="email" placeholder="you@school.com" /></label>
+            <label><span>Phone number</span><input name="phone" required type="tel" placeholder="+233 ..." /></label>
+            <label><span>Your role at the school</span><input name="role" required placeholder="e.g. School administrator" /></label>
+            <label><span>Create a password</span><input name="password" required type="password" minlength="6" placeholder="At least 6 characters" /></label>
+          </div>
+        </section>
+
+        <section class="wizard-step" data-step="2">
+          <p class="eyebrow">Your school</p>
+          <h1>Tell us about<br /><em>your school.</em></h1>
+          <p class="wizard-intro">These details help us shape a site that feels like your school from the first visit.</p>
+          <div class="field-grid">
+            <label><span>School name</span><input name="schoolName" required placeholder="e.g. Greenfield Academy" /></label>
+            <label><span>School type</span><select name="schoolType" required><option value="">Choose one</option><option>Pre-school</option><option>Basic school</option><option>Senior high school</option><option>Combined school</option><option>College / tertiary</option></select></label>
+            <label><span>Town / city</span><input name="city" required placeholder="e.g. Accra" /></label>
+            <label><span>Country</span><input name="country" required placeholder="e.g. Ghana" /></label>
+            <label><span>Founded in</span><input name="founded" type="number" min="1800" max="2026" placeholder="e.g. 2008" /></label>
+            <label><span>Approx. student population</span><input name="students" type="number" min="1" placeholder="e.g. 350" /></label>
+          </div>
+        </section>
+
+        <section class="wizard-step" data-step="3">
+          <p class="eyebrow">One quick detail</p>
+          <h1>Is your school<br /><em>a GNAPS member?</em></h1>
+          <p class="wizard-intro">This is optional and will not stop you from continuing. We can verify it later.</p>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="gnaps" value="Yes" /><span><b>Yes</b><small>We are a GNAPS member</small></span></label>
+            <label class="choice"><input type="radio" name="gnaps" value="No" /><span><b>No</b><small>We are not currently a member</small></span></label>
+            <label class="choice"><input type="radio" name="gnaps" value="Not sure" /><span><b>Not sure</b><small>We can check this later</small></span></label>
+          </div>
+        </section>
+
+        <section class="wizard-step" data-step="4">
+          <p class="eyebrow">Choose your package</p>
+          <h1>Pick the right<br /><em>place to start.</em></h1>
+          <p class="wizard-intro">We will confirm the final scope with you before the build begins.</p>
+          <div class="package-grid">
+            <label class="package"><input type="radio" name="package" value="Starter" required /><span class="package-inner"><b>Starter</b><strong>GHS 1,000</strong><small>Up to 5 pages · mobile-friendly · launch support</small></span></label>
+            <label class="package featured"><input type="radio" name="package" value="Standard" /><span class="popular">Most popular</span><span class="package-inner"><b>Standard</b><strong>GHS 2,000</strong><small>Up to 8 pages · admissions · school branding + logo refinement · roll-up banners + posters</small></span></label>
+            <label class="package"><input type="radio" name="package" value="Premium" /><span class="package-inner"><b>Premium</b><strong>GHS 5,000</strong><small>Complete branding · banners + posters · signage · other brand materials</small></span></label>
+          </div>
+          <label class="addon-choice"><input type="checkbox" name="videoAddon" /><span><b>Add school video footage</b><small>Professional footage for your website and social channels · <strong>GHS 800</strong></small></span></label>
+        </section>
+
+        <section class="wizard-step" data-step="5">
+          <p class="eyebrow">Your content</p>
+          <h1>Give your school<br /><em>a proper voice.</em></h1>
+          <p class="wizard-intro">You can send the rest later, but these details help us start in the right direction.</p>
+          <div class="field-grid">
+            <label class="upload-field"><span>School logo</span><input name="logo" type="file" accept="image/*" /><small>Required before launch</small></label>
+            <label class="upload-field"><span>School photos</span><input name="photos" type="file" accept="image/*" multiple /><small>Three or more recommended</small></label>
+            <label class="wide"><span>About your school</span><textarea name="about" rows="4" placeholder="What should a new parent know about your school?"></textarea></label>
+            <label class="wide"><span>Programmes / curriculum</span><textarea name="programmes" rows="3" placeholder="What do you offer?"></textarea></label>
+            <label class="wide"><span>Admissions information</span><textarea name="admissions" rows="3" placeholder="How can a parent apply or contact admissions?"></textarea></label>
+            <label><span>School phone</span><input name="schoolPhone" type="tel" placeholder="+233 ..." /></label>
+            <label><span>School email</span><input name="schoolEmail" type="email" placeholder="hello@school.com" /></label>
+            <label class="wide"><span>Address or map location</span><input name="address" placeholder="School address or Google Maps link" /></label>
+            <label class="wide"><span>Social media links</span><input name="socialLinks" placeholder="Facebook, Instagram, TikTok, or other links" /></label>
+          </div>
+        </section>
+
+        <section class="wizard-step" data-step="6">
+          <p class="eyebrow">Almost there</p>
+          <h1>Review and<br /><em>make payment.</em></h1>
+          <p class="wizard-intro">Your package is reserved once payment is confirmed. We will contact you before the build starts.</p>
+          <div class="review-box">
+            <div><span>Selected package</span><strong id="review-package">Standard · GHS 2,000</strong></div>
+            <div><span>What happens next</span><strong>Content review → website build → your approval</strong></div>
+          </div>
+          <div class="payment-note"><span class="icon icon-lime">✓</span><p><b>We have received your details</b><br /><small>Our team will review your enquiry and contact you with payment instructions before work begins.</small></p></div>
+          <label class="check-row"><input type="checkbox" name="paymentReady" required /><span>I understand that the team will confirm scope and payment details with me.</span></label>
+        </section>
+
+        <section class="wizard-step" data-step="7">
+          <div class="complete-mark">✓</div>
+          <p class="eyebrow">Submitted</p>
+          <h1>Your school is<br /><em>on its way.</em></h1>
+          <p class="wizard-intro">Thanks for sharing the first details. Our team will review your request and contact you at <strong id="confirmation-email">your email address</strong>.</p>
+          <div class="next-box"><b>Next: content review</b><span>We will confirm your package, request any missing material, and agree a build timeline with you.</span></div>
+          <div class="confirmation-actions">
+            <a class="button button-dark" href="dashboard.html">Open your dashboard <span>↗</span></a>
+            <a class="text-link" href="index.html">Back to SchoolMap <span>→</span></a>
+          </div>
+        </section>
+
+        <p class="form-error" id="submit-error" role="alert" hidden></p>
+        <div class="wizard-actions" id="wizard-actions">
+          <button class="wizard-back" id="back-button" type="button" disabled>← Back</button>
+          <button class="button button-lime" id="next-button" type="submit">Continue <span>→</span></button>
+        </div>
+      </form>
+    </main>
+    <script src="schoolmap-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-client.js"></script>
+    <script src="wizard.js"></script>
+  </body>
+</html>

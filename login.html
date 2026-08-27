@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Log in to your SchoolMap Africa dashboard." />
+    <title>Log in — SchoolMap Africa</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="account.css" />
+  </head>
+  <body class="account-page">
+    <header class="account-header">
+      <a class="brand" href="index.html" aria-label="SchoolMap Africa home">
+        <img src="Schoolmap%20africa.png" alt="SchoolMap Africa" />
+      </a>
+      <a class="text-link" href="signup.html">Create an account <span>→</span></a>
+    </header>
+    <main class="account-shell">
+      <section class="account-card">
+        <p class="eyebrow">SchoolMap Africa</p>
+        <h1>Welcome<br /><em>back.</em></h1>
+        <p class="account-copy">Log in to follow your website project, review your package, and see when payment is ready.</p>
+        <form class="account-form" id="login-form">
+          <label><span>Email address</span><input name="email" type="email" autocomplete="email" placeholder="you@school.com" required /></label>
+          <label><span>Password</span><input name="password" type="password" autocomplete="current-password" placeholder="Your password" required /></label>
+          <button class="button button-lime" type="submit">Log in <span>→</span></button>
+        </form>
+        <p class="account-message error" id="login-error" hidden role="alert"></p>
+        <p class="account-help">Need an account? <a href="signup.html">Start your school setup →</a></p>
+      </section>
+    </main>
+    <script src="schoolmap-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-client.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>
