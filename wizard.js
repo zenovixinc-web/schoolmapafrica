@@ -50,9 +50,25 @@ function renderStep() {
   }
 }
 
+function validateUploads() {
+  const maxSingleFileSize = 8 * 1024 * 1024;
+  const maxTotalFileSize = 20 * 1024 * 1024;
+  const files = [...form.querySelectorAll('input[type="file"]')].flatMap((field) => [...field.files]);
+  const oversized = files.find((file) => file.size > maxSingleFileSize);
+  const totalSize = files.reduce((total, file) => total + file.size, 0);
+
+  if (oversized) {
+    throw new Error(`${oversized.name} is too large. Each file must be 8 MB or smaller.`);
+  }
+  if (totalSize > maxTotalFileSize) {
+    throw new Error("Your uploads are too large. Please keep all files together under 20 MB.");
+  }
+}
+
 async function submitSchoolEnquiry() {
   const endpoint = window.SCHOOLMAP_SUBMISSION_URL;
   if (!endpoint) throw new Error("Submission service is not configured.");
+  validateUploads();
 
   const result = await fetch(endpoint, {
     method: "POST",
