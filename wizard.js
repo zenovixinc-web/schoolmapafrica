@@ -44,7 +44,7 @@ function renderStep() {
 
   const packageReview = document.querySelector("#review-package");
   if (packageReview) {
-    const prices = { Starter: "GHS 1,000", Standard: "GHS 2,000", Premium: "GHS 5,000" };
+    const prices = { Starter: "GHS 700", Standard: "GHS 2,000", Premium: "GHS 5,000" };
     const addon = form.elements.videoAddon?.checked ? " + School video footage · GHS 800" : "";
     packageReview.textContent = `${selectedPackage()} · ${prices[selectedPackage()]}${addon}`;
   }

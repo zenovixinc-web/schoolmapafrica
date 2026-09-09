@@ -14,7 +14,7 @@ Landing page — yes, absolutely needed, structure:
    not by you
 
 4. Pricing tiers (Starter/Standard/Premium — reuse your existing 
-   GHS 1,000/2,000/5,000 structure)
+   GHS 700 promo/2,000/5,000 structure)
 
 5. How it works (4-5 numbered steps, matches your real registration 
    flow below)

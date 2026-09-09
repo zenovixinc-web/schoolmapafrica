@@ -2,7 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const packagePrices = {
-  Starter: 100000,
+  Starter: 70000,
   Standard: 200000,
   Premium: 500000,
 };

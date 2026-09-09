@@ -8,7 +8,7 @@ const corsHeaders = {
 };
 
 const packagePrices = {
-  Starter: 100000,
+  Starter: 70000,
   Standard: 200000,
   Premium: 500000,
 };

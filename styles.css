@@ -88,6 +88,7 @@ h1 em, h2 em { color: var(--forest); font-style: normal; }
 .proof-dot { background: var(--lime); border: 3px solid #efffc2; border-radius: 50%; height: 15px; width: 15px; }
 
 .hero-art { min-height: 490px; position: relative; }
+.hero-art img { display: block; height: auto; max-width: 100%; object-fit: contain; width: 100%; }
 .browser-window { background: var(--soft); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; }
 .browser-bar { align-items: center; background: #fff; border-bottom: 1px solid var(--line); display: flex; height: 43px; justify-content: space-between; padding: 0 20px; }
 .browser-address { color: #777c75; font-size: 10px; }

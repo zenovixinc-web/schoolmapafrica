@@ -48,7 +48,7 @@ PAYSTACK_CALLBACK_URL=https://sma.edubuildafrica.com/payment.html
 ```
 
 Use the live secret key only after completing Paystack activation. Current
-server-side prices are Starter GHS 1,000, Standard GHS 2,000, Premium GHS
+server-side prices are Starter promo GHS 700, Standard GHS 2,000, Premium GHS
 5,000, plus GHS 800 for school video footage. Amounts are verified again with
 Paystack before `payment_status` changes to `paid`.
 
