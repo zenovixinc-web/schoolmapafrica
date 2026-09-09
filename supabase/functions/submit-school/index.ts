@@ -144,6 +144,7 @@ Deno.serve(async (request) => {
     return response({ ok: true, emailSent, submissionId });
   } catch (error) {
     console.error("School submission failed", error);
-    return response({ error: "We could not send your enquiry. Please try again." }, 400);
+    const message = error instanceof Error ? error.message : "We could not send your enquiry. Please try again.";
+    return response({ error: message }, 400);
   }
 });
