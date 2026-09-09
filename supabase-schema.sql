@@ -14,7 +14,6 @@ create table if not exists public.school_submissions (
   country text,
   founded integer,
   students integer,
-  gnaps_member text,
   package_name text not null,
   video_addon boolean not null default false,
   about text,

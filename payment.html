@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SchoolMap Africa payment confirmation." />
+    <title>Payment status — SchoolMap Africa</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="wizard.css" />
+  </head>
+  <body class="wizard-page">
+    <main class="wizard-shell">
+      <section class="wizard-step active">
+        <p class="eyebrow" id="payment-eyebrow">Payment</p>
+        <h1 id="payment-title">Checking your<br /><em>payment status.</em></h1>
+        <p class="wizard-intro" id="payment-message">Please wait while we confirm your transaction.</p>
+        <div class="confirmation-actions" id="payment-actions" hidden>
+          <a class="button button-dark" href="dashboard.html">Open your dashboard <span>↗</span></a>
+          <a class="text-link" href="index.html">Back to SchoolMap <span>→</span></a>
+        </div>
+      </section>
+    </main>
+    <script src="schoolmap-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-client.js"></script>
+    <script>
+      const title = document.querySelector("#payment-title");
+      const message = document.querySelector("#payment-message");
+      const actions = document.querySelector("#payment-actions");
+      const params = new URLSearchParams(window.location.search);
+      const reference = params.get("reference") || params.get("trxref");
+
+      async function verify() {
+        if (!reference) throw new Error("No payment reference was received.");
+        const { data, error } = await window.schoolMapAuth.verifyPayment(reference);
+        if (error || !data?.paid) throw new Error(error?.message || "Payment could not be confirmed.");
+        title.innerHTML = "Payment is<br /><em>confirmed.</em>";
+        message.textContent = "Thank you. Your school project is now in our review queue.";
+        actions.hidden = false;
+      }
+
+      verify().catch((error) => {
+        title.innerHTML = "Payment needs<br /><em>attention.</em>";
+        message.textContent = error.message;
+        actions.hidden = false;
+      });
+    </script>
+  </body>
+</html>

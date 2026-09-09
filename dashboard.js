@@ -3,6 +3,7 @@ const dashboardLoading = document.querySelector("#dashboard-loading");
 const dashboardEmpty = document.querySelector("#dashboard-empty");
 const dashboardError = document.querySelector("#dashboard-error");
 const logoutButton = document.querySelector("#logout-button");
+const paymentButton = document.querySelector("#payment-button");
 
 function setText(id, value) {
   document.querySelector(`#${id}`).textContent = value || "—";
@@ -42,6 +43,7 @@ async function loadDashboard() {
   setText("package-name", `${submission.package_name}${submission.video_addon ? " + Video" : ""}`);
   setText("package-note", submission.video_addon ? "Website package plus school video footage." : "Your selected website package.");
   setText("payment-status", titleCase(submission.payment_status));
+  if (submission.payment_status !== "paid") paymentButton.hidden = false;
   setText("school-name", submission.school_name);
   setText("school-location", [submission.city, submission.country].filter(Boolean).join(", "));
   setText("school-type", submission.school_type);
@@ -59,6 +61,20 @@ async function loadDashboard() {
 logoutButton.addEventListener("click", async () => {
   await window.schoolMapAuth.signOut();
   window.location.href = "login.html";
+});
+
+paymentButton.addEventListener("click", async () => {
+  paymentButton.disabled = true;
+  paymentButton.innerHTML = "Opening checkout…";
+  const { data, error } = await window.schoolMapAuth.startPayment();
+  if (error || !data?.authorization_url) {
+    paymentButton.disabled = false;
+    paymentButton.innerHTML = "Try payment again <span>→</span>";
+    dashboardError.textContent = error?.message || "Payment checkout could not be started.";
+    dashboardError.hidden = false;
+    return;
+  }
+  window.location.href = data.authorization_url;
 });
 
 loadDashboard();

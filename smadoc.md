@@ -25,15 +25,13 @@ Landing page — yes, absolutely needed, structure:
 7. FAQ
 
 8. Footer — "Powered by EduBuild Africa, a Zotanix company"
-Registration flow — reusing the 9-step process from the original ZOTANIX doc, structured as a clean wizard:
+Registration flow — structured as a clean wizard:
 Step 1 — Create account (school admin name, email, phone, password)
 Step 2 — School information (name, type, location, founding year, 
   student population)
-Step 3 — GNAPS membership (optional field, verified later — don't 
-  block signup on this, since not every school will be GNAPS-linked)
-Step 4 — Choose package (Starter/Standard/Premium, shown as clear 
+Step 3 — Choose package (Starter/Standard/Premium, shown as clear
   comparison cards)
-Step 5 — Upload content:
+Step 4 — Upload content:
   - Logo (required, image upload)
   - School photos (multiple, drag-and-drop, min 3 recommended)
   - About/description text
@@ -43,8 +41,8 @@ Step 5 — Upload content:
   - Programmes/curriculum offered
   - Admissions information
   - Social media links (optional)
-Step 6 — Payment
-Step 7 — Confirmation screen: "Submitted — our team will review and 
+Step 5 — Payment
+Step 6 — Confirmation screen: "Submitted — our team will review and 
   build your site within [X days]"
 
 Keep this as a visible progress bar (Step 3 of 7, etc.) — a school admin filling this out needs to see how much is left, or they'll abandon halfway through.

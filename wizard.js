@@ -122,10 +122,12 @@ form.addEventListener("submit", async (event) => {
     }
     const { error: completionError } = await window.schoolMapAuth.completeSubmission();
     if (completionError) console.warn("Submission saved; team email could not be sent.", completionError);
-    document.querySelector("#confirmation-email").textContent = email;
-    currentStep = steps.length - 1;
-    renderStep();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const { data: payment, error: paymentError } = await window.schoolMapAuth.startPayment();
+    if (paymentError || !payment?.authorization_url) {
+      throw new Error(paymentError?.message || "Payment checkout could not be started.");
+    }
+    window.location.href = payment.authorization_url;
+    return;
   } catch (error) {
     submitError.textContent = error.message;
     submitError.hidden = false;

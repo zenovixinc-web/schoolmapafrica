@@ -18,7 +18,7 @@ window.schoolMapAuth = {
   async submission() {
     return schoolMapClient
       .from("school_submissions")
-      .select("id, admin_name, email, phone, role, school_name, school_type, city, country, founded, students, gnaps_member, package_name, video_addon, about, school_phone, school_email, address, programmes, admissions, social_links, logo_path, photo_paths, status, payment_status, payment_reference, created_at")
+      .select("id, admin_name, email, phone, role, school_name, school_type, city, country, founded, students, package_name, video_addon, about, school_phone, school_email, address, programmes, admissions, social_links, logo_path, photo_paths, status, payment_status, payment_reference, created_at")
       .maybeSingle();
   },
   async uploadFile(submissionId, kind, index, file) {
@@ -31,5 +31,13 @@ window.schoolMapAuth = {
   },
   async completeSubmission() {
     return schoolMapClient.functions.invoke("complete-school-submission", { body: {} });
+  },
+  async startPayment() {
+    return schoolMapClient.functions.invoke("initialize-payment", { body: {} });
+  },
+  async verifyPayment(reference) {
+    return schoolMapClient.functions.invoke("verify-payment", {
+      body: { reference },
+    });
   },
 };

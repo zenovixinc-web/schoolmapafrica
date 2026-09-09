@@ -85,7 +85,6 @@ Deno.serve(async (request) => {
       country: text(form, "country"),
       founded: Number(text(form, "founded")) || null,
       students: Number(text(form, "students")) || null,
-      gnaps_member: text(form, "gnaps"),
       package_name: packageName,
       video_addon: form.get("videoAddon") === "on",
       about: text(form, "about"),
