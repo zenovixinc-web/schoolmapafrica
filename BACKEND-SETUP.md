@@ -37,19 +37,29 @@ as paid. Deploy these Edge Functions:
 ```text
 initialize-payment
 verify-payment
+paystack-webhook
 ```
 
 Add these secrets under **Edge Functions → Secrets**:
 
 ```text
-PAYSTACK_SECRET_KEY=sk_test_xxxxxxxxx
-PAYSTACK_CALLBACK_URL=https://your-domain.example/payment.html
+PAYSTACK_SECRET_KEY=sk_live_xxxxxxxxx
+PAYSTACK_CALLBACK_URL=https://sma.edubuildafrica.com/payment.html
 ```
 
 Use the live secret key only after completing Paystack activation. Current
 server-side prices are Starter GHS 1,000, Standard GHS 2,000, Premium GHS
 5,000, plus GHS 800 for school video footage. Amounts are verified again with
 Paystack before `payment_status` changes to `paid`.
+
+In the Paystack dashboard, set the webhook URL to:
+
+```text
+https://rpxsueswlokpqvocntvb.supabase.co/functions/v1/paystack-webhook
+```
+
+Paystack signs webhook requests, and the function validates that signature and
+the expected transaction amount before updating the submission.
 
 The private uploaded files can be opened from the submission record in
 Supabase Storage. Notification emails include temporary signed links that
